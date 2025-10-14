@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  adriano-profile:
+    image: adrianorabello/adriano-profile:latest
+    container_name: adriano-profile
+    ports:
+      - "80:80"   # map your app’s internal port to host
+    environment:
+      - NODE_ENV=production     # example environment variable
+      - TZ=Europe/Lisbon        # timezone
+    restart: unless-stopped
+    networks:
+      - adriano-net
+
+networks:
+  adriano-net:
+    driver: bridge
