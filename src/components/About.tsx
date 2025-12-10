@@ -49,13 +49,33 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <p className="text-gray-700 mb-6 leading-relaxed">
-              Adriano is a Brazilian software engineer with over a <span className="text-teal-600">decade of experience</span> building enterprise systems for financial and public-sector clients. His journey in software development has been marked by a relentless pursuit of excellence and innovation.
-            </p>
+              {" "}
+              I'm a Brazilian software engineer with over{" "}
+              <span className="text-teal-600">8 years of experience</span>{" "}
+              building enterprise systems for financial institutions and
+              public-sector organizations. My journey in tech has always been
+              driven by curiosity, continuous learning, and a strong commitment
+              to excellence.{" "}
+            </p>{" "}
             <p className="text-gray-700 mb-6 leading-relaxed">
-              He is passionate about <span className="text-teal-600">software architecture</span>, clean code, and team leadership. With deep expertise in Domain-Driven Design (DDD), clean architecture patterns, and agile methodologies, Adriano transforms complex business requirements into elegant, scalable solutions.
-            </p>
+              {" "}
+              I'm truly passionate about{" "}
+              <span className="text-teal-600">software architecture</span>,
+              clean code, and technical leadership. Over the years, I've
+              developed deep expertise in Domain-Driven Design (DDD),
+              architectural patterns, and agile methodologies—helping teams and
+              companies turn complex requirements into scalable, elegant, and
+              high-impact solutions.{" "}
+            </p>{" "}
             <p className="text-gray-700 leading-relaxed">
-              Currently pursuing an <span className="text-teal-600">MBA in Software Engineering</span> at FIAP, he continues to expand his knowledge and stay at the forefront of technology trends, always seeking to deliver value through quality software.
+              {" "}
+              I'm currently completing an{" "}
+              <span className="text-teal-600">
+                MBA in Software Engineering
+              </span>{" "}
+              at FIAP, continuing to broaden my knowledge and stay aligned with
+              modern technology trends, always focused on delivering real value
+              through high-quality software.{" "}
             </p>
           </motion.div>
 
