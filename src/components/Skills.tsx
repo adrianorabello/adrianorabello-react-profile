@@ -15,9 +15,9 @@ import {
 
 export function Skills() {
   const technicalSkills = [
-    { name: "Java", icon: Code2 },
+    { name: "Java 21", icon: Code2 },
     { name: "Spring Boot", icon: Code2 },
-    { name: "Angular", icon: Code2 },
+    { name: "Angular 21", icon: Code2 },
     { name: "Docker", icon: Boxes },
     { name: "Kubernetes", icon: Boxes },
     { name: "AWS", icon: Cloud },

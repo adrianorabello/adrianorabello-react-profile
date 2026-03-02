@@ -5,28 +5,36 @@ import { motion } from "motion/react";
 export function Experience() {
   const experiences = [
     {
+      title: "Senior Full Stack Engineer",
+      company: "Randstad Digital (Germany)",
+      period: "Oct 2025 – Present",
+      description:
+        "Contributing to a high-performance global engineering team at Randstad Digital. Architecting and implementing cutting-edge enterprise solutions using Angular 21 and Java 21. Driving software excellence through modern architectural patterns, distributed systems design, and collaborative innovation across international borders.",
+      color: "teal",
+    },
+    {
       title: "Senior Software Engineer",
       company: "Capgemini",
       period: "2022 – 2025",
       description:
-        "Led digital transformation initiatives in large financial projects, implementing scalable microservices using Java, Spring Boot, and Angular. Architected cloud-native solutions on AWS, mentored junior developers, and drove adoption of best practices in software design and testing.",
-      color: "teal",
+        "Led critical digital transformation initiatives for major financial institutions. Architected and deployed scalable microservices architectures using Spring Boot and Angular on AWS. Mentored engineering teams, established CI/CD best practices, and improved system reliability through robust design patterns.",
+      color: "blue",
     },
     {
       title: "Software Consultant",
       company: "Self-employed",
       period: "2020 – 2022",
       description:
-        "Delivered custom software solutions for public and private organizations, focusing on performance optimization and DevOps automation. Provided technical leadership and architectural guidance for multiple concurrent projects, ensuring high-quality deliverables and client satisfaction.",
-      color: "blue",
+        "Provided high-level technical consultancy and custom software solutions for diverse public and private sector clients. Engineered performance-critical applications, automated DevOps workflows, and provided architectural guidance to ensure high-quality, scalable product delivery.",
+      color: "indigo",
     },
     {
       title: "Software Developer",
       company: "Military Fire Department",
       period: "2017 – 2020",
       description:
-        "Contributed to internal systems using Java/Spring MVC, improving operational efficiency and system reliability. Developed features for mission-critical applications, participated in code reviews, and collaborated with cross-functional teams to deliver robust solutions.",
-      color: "indigo",
+        "Developed mission-critical internal systems using Java/Spring MVC, significantly enhancing operational response times and data integrity. Collaborated in cross-functional teams to modernize legacy systems and implement secure, efficient enterprise features.",
+      color: "teal",
     },
   ];
 
@@ -55,27 +63,25 @@ export function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className={`mb-12 flex flex-col md:flex-row gap-6 items-center ${
-                index % 2 === 0 ? "md:flex-row-reverse" : ""
-              }`}
+              className={`mb-12 flex flex-col md:flex-row gap-6 items-center ${index % 2 === 0 ? "md:flex-row-reverse" : ""
+                }`}
             >
               {/* Content */}
-         <div
-            className={`w-full md:w-[calc(50%-2rem)] ${
-              index % 2 === 0 ? "md:text-left" : "md:text-left"
-            }`}
-          >
-            <Card className="p-6 border-gray-200 hover:border-teal-500 hover:shadow-xl transition-all duration-300">
-              <div className="inline-block px-3 py-1 bg-teal-100 text-teal-700 rounded-full mb-3">
-                {exp.period}
+              <div
+                className={`w-full md:w-[calc(50%-2rem)] ${index % 2 === 0 ? "md:text-left" : "md:text-left"
+                  }`}
+              >
+                <Card className="p-6 border-gray-200 hover:border-teal-500 hover:shadow-xl transition-all duration-300">
+                  <div className="inline-block px-3 py-1 bg-teal-100 text-teal-700 rounded-full mb-3">
+                    {exp.period}
+                  </div>
+                  <h3 className="text-[#1a1a2e] mb-2">{exp.title}</h3>
+                  <div className="text-teal-600 mb-3">{exp.company}</div>
+                  <p className="text-gray-600 text-justify leading-relaxed">
+                    {exp.description}
+                  </p>
+                </Card>
               </div>
-              <h3 className="text-[#1a1a2e] mb-2">{exp.title}</h3>
-              <div className="text-teal-600 mb-3">{exp.company}</div>
-              <p className="text-gray-600 text-justify leading-relaxed">
-                {exp.description}
-              </p>
-            </Card>
-          </div>
 
               {/* Timeline dot */}
               <div className="hidden md:flex w-16 h-16 bg-teal-500 rounded-full items-center justify-center shadow-lg z-10 flex-shrink-0">
