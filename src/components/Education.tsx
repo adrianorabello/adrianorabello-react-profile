@@ -13,13 +13,13 @@ export function Education() {
       status: "current",
     },
     {
-      degree: "Bachelor's in Information Systems",
-      institution: "UVV (Universidade Vila Velha)",
-      period: "2020",
+      degree: "Bachelor’s Degree in Information Systems",
+      institution: "Estácio de Sá University – Espírito Santo, Brazil",
+      period: "Completed in 2020",
       description:
-        "Comprehensive education in software development, databases, algorithms, and system design. Graduated with distinction and recognition for academic excellence.",
-      status: "completed",
-    },
+        "Solid academic background in software architecture, object-oriented programming, database management, and enterprise systems. Emphasis on scalable system design, performance optimization, and real-world project development. Recognized for academic excellence and technical proficiency.",
+      status: "Completed",
+    }
   ];
 
   return (
