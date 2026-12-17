@@ -8,7 +8,7 @@ export function Rich({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <span key={i} className="font-medium text-cyan">
+          <span key={i} className="font-medium text-fg">
             {part}
           </span>
         ) : (

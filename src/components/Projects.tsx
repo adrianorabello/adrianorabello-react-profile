@@ -5,9 +5,9 @@ import { projectStacks } from "../data/profile";
 import { Chip, Reveal, Section, cardClass } from "./shared";
 
 const projectStyle = [
-  { icon: Apple, band: "from-green/80 to-cyan/80" },
-  { icon: ShoppingBag, band: "from-blue/80 to-cyan/80" },
-  { icon: Building2, band: "from-purple/80 to-blue/80" },
+  { icon: Apple, band: "from-cyan/80 to-blue/80" },
+  { icon: ShoppingBag, band: "from-cyan/80 to-blue/80" },
+  { icon: Building2, band: "from-cyan/80 to-blue/80" },
 ];
 
 export function Projects() {

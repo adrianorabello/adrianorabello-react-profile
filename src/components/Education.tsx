@@ -31,7 +31,7 @@ export function Education() {
                   </span>
                 </div>
                 <h3 className="text-xl">{edu.degree}</h3>
-                <p className="mt-1 mb-4 text-cyan">{edu.institution}</p>
+                <p className="mt-1 mb-4 font-medium text-fg-muted">{edu.institution}</p>
                 <p className="leading-relaxed text-fg-muted">{edu.description}</p>
               </article>
             </Reveal>

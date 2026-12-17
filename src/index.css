@@ -22,12 +22,12 @@
 
   /* Text */
   --color-fg: #d8dee9;
-  --color-fg-muted: #a6acb9;
-  --color-fg-subtle: #8a93a0;
+  --color-fg-muted: #b3bac6; /* 5.0:1 on cards */
+  --color-fg-subtle: #9aa3b0; /* page backgrounds only, not on cards */
 
   /* Mariana syntax accents */
-  --color-cyan: #5fb4b4;
-  --color-cyan-strong: #4a9e9e;
+  --color-cyan: #6cc0c0; /* Mariana cyan, lifted to pass 4.5:1 as text on cards */
+  --color-cyan-strong: #5aaeae;
   --color-blue: #6699cc;
   --color-green: #99c794;
   --color-orange: #f9ae58;

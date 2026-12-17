@@ -50,8 +50,8 @@ export function Hero() {
             className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink-500 bg-ink-700/70 px-4 py-1.5 text-sm text-fg-muted"
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-green opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-green" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-cyan" />
             </span>
             {t.hero.current}
           </motion.div>
@@ -87,7 +87,7 @@ export function Hero() {
               aria-hidden
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-xl border-2 border-cyan/60 md:translate-x-4 md:translate-y-4"
             />
-            <div className="relative rounded-xl bg-gradient-to-br from-cyan via-blue to-purple p-1.5 shadow-z3">
+            <div className="relative rounded-xl bg-gradient-to-br from-cyan to-blue p-1.5 shadow-z3">
               <img
                 src={profilePhoto}
                 alt={t.hero.photoAlt}

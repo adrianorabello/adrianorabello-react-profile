@@ -31,7 +31,7 @@ export function Contact() {
                 <item.icon className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm text-fg-subtle">{item.label}</span>
+                <span className="block text-sm text-fg-muted">{item.label}</span>
                 <span className="block truncate text-fg">{item.value}</span>
               </span>
             </>

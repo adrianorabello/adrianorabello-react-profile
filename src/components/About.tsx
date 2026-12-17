@@ -3,10 +3,10 @@ import { useLanguage } from "../i18n/LanguageProvider";
 import { Reveal, Rich, Section, cardClass } from "./shared";
 
 const highlightStyle = [
-  { icon: Code2, color: "text-cyan bg-cyan/15" },
+  { icon: Code2, color: "text-blue bg-blue/15" },
   { icon: Layers, color: "text-blue bg-blue/15" },
-  { icon: Users, color: "text-purple bg-purple/15" },
-  { icon: Workflow, color: "text-green bg-green/15" },
+  { icon: Users, color: "text-blue bg-blue/15" },
+  { icon: Workflow, color: "text-blue bg-blue/15" },
 ];
 
 export function About() {

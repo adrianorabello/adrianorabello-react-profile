@@ -15,11 +15,11 @@ import { skillGroups } from "../data/profile";
 import { Chip, Reveal, Section, cardClass } from "./shared";
 
 const groupStyle = {
-  backend: { icon: Server, color: "text-cyan bg-cyan/15" },
-  frontend: { icon: Monitor, color: "text-red bg-red/15" },
-  data: { icon: Database, color: "text-green bg-green/15" },
+  backend: { icon: Server, color: "text-blue bg-blue/15" },
+  frontend: { icon: Monitor, color: "text-blue bg-blue/15" },
+  data: { icon: Database, color: "text-blue bg-blue/15" },
   cloud: { icon: Cloud, color: "text-blue bg-blue/15" },
-  practices: { icon: Compass, color: "text-purple bg-purple/15" },
+  practices: { icon: Compass, color: "text-blue bg-blue/15" },
 } as const;
 
 const softIcons = [Users, UserCheck, MessageSquare, Lightbulb, Shuffle];
@@ -55,7 +55,7 @@ export function Skills() {
         <Reveal delay={0.3}>
           <div className={`${cardClass} h-full p-6`}>
             <h3 className="mb-5 flex items-center gap-3 text-lg">
-              <span className="inline-flex rounded-lg bg-orange/15 p-2 text-orange">
+              <span className="inline-flex rounded-lg bg-blue/15 p-2 text-blue">
                 <Users className="size-5" />
               </span>
               {t.skills.softTitle}
@@ -65,7 +65,7 @@ export function Skills() {
                 const Icon = softIcons[i] ?? Users;
                 return (
                   <li key={s} className="flex items-center gap-3 text-fg-muted">
-                    <Icon className="size-4 text-orange" />
+                    <Icon className="size-4 text-blue" />
                     {s}
                   </li>
                 );

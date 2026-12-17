@@ -29,10 +29,14 @@ export function Experience() {
                   <header className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <div>
                       <h3 className="text-xl md:text-2xl">{job.role}</h3>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-cyan">
+                      <p
+                        className={`mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-medium ${
+                          isCurrent ? "text-cyan" : "text-fg-muted"
+                        }`}
+                      >
                         {job.company}
                         {job.location && (
-                          <span className="inline-flex items-center gap-1 text-sm text-fg-subtle">
+                          <span className="inline-flex items-center gap-1 text-sm font-normal text-fg-muted">
                             <MapPin className="size-3.5" />
                             {job.location}
                           </span>
@@ -41,7 +45,7 @@ export function Experience() {
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       {isCurrent && (
-                        <span className="rounded-full bg-green/15 px-2.5 py-1 text-xs font-medium text-green">
+                        <span className="rounded-full bg-cyan/15 px-2.5 py-1 text-xs font-medium text-cyan">
                           {t.experience.current}
                         </span>
                       )}
@@ -56,7 +60,7 @@ export function Experience() {
                   <ul className="mt-4 space-y-2.5">
                     {job.bullets.map((b, j) => (
                       <li key={j} className="flex gap-3 leading-relaxed text-fg-muted">
-                        <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-cyan" />
+                        <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-blue" />
                         {b}
                       </li>
                     ))}
