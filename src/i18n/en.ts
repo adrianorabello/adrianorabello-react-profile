@@ -25,6 +25,11 @@ export const en = {
     downloadCv: "Download CV",
     contact: "Get in touch",
     photoAlt: "Portrait of Adriano Rabello",
+    stats: [
+      { value: "8+", label: "years of experience" },
+      { value: "1M+", label: "transactions a day on platforms I've built" },
+      { value: "Finance", label: "and public-sector expertise" },
+    ],
   },
   about: {
     title: "About me",
@@ -64,7 +69,7 @@ export const en = {
         summary:
           "Member of an international engineering team building a large-scale, business-critical platform for a client in the financial sector, designed to scale with growing transaction volumes.",
         bullets: [
-          "Design and build reactive, non-blocking backend services with Spring Boot (WebFlux / Project Reactor) and Java 21, built to stay responsive under high and variable load.",
+          "Design and build reactive, non-blocking backend services with Spring Boot (Project Reactor) and Java 21, built to stay responsive under high and variable load.",
           "Develop event-driven integrations with Apache Kafka, keeping data consistent across distributed services.",
           "Model and tune MongoDB data stores for high-throughput reads and writes.",
           "Build modern, responsive user interfaces with Angular 21.",
@@ -122,6 +127,7 @@ export const en = {
       frontend: "Frontend",
       data: "Data & messaging",
       cloud: "Cloud & DevOps",
+      ai: "AI-assisted development",
       practices: "Architecture & methods",
     },
     softTitle: "Soft skills",

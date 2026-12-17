@@ -41,19 +41,23 @@ export async function downloadCv(lang: Lang) {
   link.click();
 }
 
+// Core stack shown in the hero, most relevant first.
+export const heroStack = ["Java 21", "Spring Boot", "Angular 21", "Kafka", "MongoDB", "AWS", "Azure", "Claude", "GitHub Copilot"];
+
 // Tech stack per job, in the same order as experience.jobs in the dictionaries.
 export const jobStacks: string[][] = [
-  ["Java 21", "Spring WebFlux", "Project Reactor", "Angular 21", "Kafka", "MongoDB", "Azure", "Scrum"],
+  ["Java 21", "Spring Boot", "Project Reactor", "Angular 21", "Kafka", "MongoDB", "Azure", "Scrum"],
   ["Java", "Spring Boot", "Angular", "AWS", "Kafka", "Microservices", "CI/CD"],
   ["Java", "Spring Boot", "Angular", "Docker", "CI/CD"],
   ["Java", "Spring MVC", "Hibernate", "MySQL"],
 ];
 
 export const skillGroups = {
-  backend: ["Java 21", "Spring Boot", "Spring WebFlux", "Project Reactor", "Hibernate", "Maven", "Microservices"],
+  backend: ["Java 21", "Spring Boot", "Project Reactor", "Hibernate", "Maven", "Microservices"],
   frontend: ["Angular 21", "TypeScript", "RxJS"],
   data: ["Apache Kafka", "MongoDB", "MySQL", "Liquibase"],
-  cloud: ["Azure", "AWS", "Docker", "Kubernetes", "CI/CD"],
+  cloud: ["AWS", "Azure", "Docker", "Kubernetes", "CI/CD"],
+  ai: ["Claude", "GitHub Copilot"],
   practices: ["Reactive programming", "Event-driven architecture", "DDD", "Clean Architecture", "Scrum"],
 };
 

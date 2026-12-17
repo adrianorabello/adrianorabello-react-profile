@@ -7,6 +7,7 @@ import {
   Monitor,
   Server,
   Shuffle,
+  Sparkles,
   UserCheck,
   Users,
 } from "lucide-react";
@@ -19,6 +20,7 @@ const groupStyle = {
   frontend: { icon: Monitor, color: "text-blue bg-blue/15" },
   data: { icon: Database, color: "text-blue bg-blue/15" },
   cloud: { icon: Cloud, color: "text-blue bg-blue/15" },
+  ai: { icon: Sparkles, color: "text-blue bg-blue/15" },
   practices: { icon: Compass, color: "text-blue bg-blue/15" },
 } as const;
 
@@ -52,7 +54,7 @@ export function Skills() {
           );
         })}
 
-        <Reveal delay={0.3}>
+        <Reveal delay={0.3} className="md:col-span-2 lg:col-span-3">
           <div className={`${cardClass} h-full p-6`}>
             <h3 className="mb-5 flex items-center gap-3 text-lg">
               <span className="inline-flex rounded-lg bg-blue/15 p-2 text-blue">
@@ -60,7 +62,7 @@ export function Skills() {
               </span>
               {t.skills.softTitle}
             </h3>
-            <ul className="space-y-3">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
               {t.skills.soft.map((s, i) => {
                 const Icon = softIcons[i] ?? Users;
                 return (

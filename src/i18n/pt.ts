@@ -24,6 +24,11 @@ export const pt: Dictionary = {
     downloadCv: "Baixar currículo",
     contact: "Entrar em contato",
     photoAlt: "Foto de Adriano Rabello",
+    stats: [
+      { value: "8+", label: "anos de experiência" },
+      { value: "1M+", label: "transações por dia em plataformas que desenvolvi" },
+      { value: "Finanças", label: "e experiência no setor público" },
+    ],
   },
   about: {
     title: "Sobre mim",
@@ -63,7 +68,7 @@ export const pt: Dictionary = {
         summary:
           "Integrante de um time internacional de engenharia que desenvolve uma plataforma crítica e de grande escala para um cliente do setor financeiro, projetada para crescer junto com o volume de transações.",
         bullets: [
-          "Projeto e desenvolvimento de serviços back-end reativos e não bloqueantes com Spring Boot (WebFlux / Project Reactor) e Java 21, preparados para manter a performance sob carga alta e variável.",
+          "Projeto e desenvolvimento de serviços back-end reativos e não bloqueantes com Spring Boot (Project Reactor) e Java 21, preparados para manter a performance sob carga alta e variável.",
           "Desenvolvimento de integrações orientadas a eventos com Apache Kafka, garantindo consistência de dados entre serviços distribuídos.",
           "Modelagem e otimização de bases MongoDB para alto volume de leitura e escrita.",
           "Desenvolvimento de interfaces modernas e responsivas com Angular 21.",
@@ -121,6 +126,7 @@ export const pt: Dictionary = {
       frontend: "Front-end",
       data: "Dados e mensageria",
       cloud: "Cloud e DevOps",
+      ai: "Desenvolvimento com IA",
       practices: "Arquitetura e métodos",
     },
     softTitle: "Habilidades comportamentais",
