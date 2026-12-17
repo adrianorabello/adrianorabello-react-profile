@@ -1,174 +1,82 @@
-import { useState } from "react";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
-import { Label } from "./ui/label";
-import { Card } from "./ui/card";
-import { motion } from "motion/react";
-import { Mail, Linkedin, Github, Send, MapPin, Phone } from "lucide-react";
-import { toast } from "sonner@2.0.3";
+import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
+import { contact } from "../data/profile";
+import { Reveal, Section, cardClass } from "./shared";
 
 export function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const { t } = useLanguage();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Mock form submission
-    toast.success("Message sent successfully! I'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: "adrianorabello@icloud.com",
-      link: "mailto:adrianoabello@icloud.com",
-    },
-    {
-      icon: MapPin,
-      label: "Location",
-      value: "Espinho/Portugal",
-      link: null,
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+351 960 335 117",
-      link: null,
-    },
+  const items = [
+    { icon: Mail, label: t.contact.email, value: contact.email, href: `mailto:${contact.email}` },
+    { icon: Phone, label: t.contact.phone, value: contact.phone, href: contact.phoneHref },
+    { icon: MapPin, label: t.contact.location, value: t.contact.locationValue, href: null },
   ];
 
-  const socialLinks = [
-    {
-      icon: Linkedin,
-      label: "LinkedIn",
-      link: "https://www.linkedin.com/in/adriano-rabello-4151a0106/",
-      color: "hover:text-blue-600",
-    },
-    {
-      icon: Github,
-      label: "GitHub",
-      link: "https://github.com/adrianorabello",
-      color: "hover:text-gray-900",
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      link: "mailto:adrianorabello@icloud.com",
-      color: "hover:text-teal-600",
-    },
+  const socials = [
+    { icon: Linkedin, label: "LinkedIn", href: contact.linkedin },
+    { icon: Github, label: "GitHub", href: contact.github },
   ];
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-br from-[#1a1a2e] to-[#16213e] relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-teal-500 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
-      </div>
+    <Section id="contact" index="06" title={t.contact.title} tone="alt">
+      <Reveal>
+        <p className="mb-10 max-w-2xl text-lg text-fg-muted">{t.contact.subtitle}</p>
+      </Reveal>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-white mb-4">Get In Touch</h2>
-          <div className="w-20 h-1 bg-teal-500 mx-auto mb-4"></div>
-          <p className="text-gray-300 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, interesting projects, or partnerships.
-          </p>
-        </motion.div>
-
-        <div className="max-w-6xl mx-auto grid md:grid-cols-1 gap-12">
-        
-
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="space-y-8"
-          >
-            {/* Contact Info Cards */}
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: 0.1 * index }}
-                  whileHover={{ x: 5 }}
+      <div className="grid gap-6 md:grid-cols-3">
+        {items.map((item, i) => {
+          const body = (
+            <>
+              <span className="inline-flex rounded-full bg-cyan/15 p-3 text-cyan">
+                <item.icon className="size-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm text-fg-subtle">{item.label}</span>
+                <span className="block truncate text-fg">{item.value}</span>
+              </span>
+            </>
+          );
+          return (
+            <Reveal key={item.label} delay={0.06 * i}>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  className={`${cardClass} flex items-center gap-4 p-5 hover:ring-1 hover:ring-cyan`}
                 >
-                  <Card className="p-4 bg-white/5 backdrop-blur-sm border-white/10 hover:bg-white/10 transition-all duration-300">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-                        <info.icon className="w-6 h-6 text-teal-400" />
-                      </div>
-                      <div>
-                        <div className="text-gray-400">{info.label}</div>
-                        {info.link ? (
-                          <a
-                            href={info.link}
-                            className="text-white hover:text-teal-400 transition-colors"
-                          >
-                            {info.value}
-                          </a>
-                        ) : (
-                          <div className="text-white">{info.value}</div>
-                        )}
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
-              <h3 className="text-white mb-4">Connect With Me</h3>
-              <div className="flex gap-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={index}
-                    href='#'
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -5 }}
-                    whileTap={{ scale: 0.95 }}
-                    className={`w-14 h-14 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center text-white ${social.color} transition-all duration-300 hover:bg-white/20`}
-                  >
-                    <social.icon className="w-6 h-6" />
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+                  {body}
+                </a>
+              ) : (
+                <div className={`${cardClass} flex items-center gap-4 p-5`}>{body}</div>
+              )}
+            </Reveal>
+          );
+        })}
       </div>
-    </section>
+
+      <Reveal delay={0.2} className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <a
+          href={`mailto:${contact.email}`}
+          className="inline-flex items-center gap-2 rounded-md bg-cyan px-6 py-3 text-sm font-medium tracking-wider text-ink-900 uppercase shadow-z1 transition-all hover:bg-cyan-strong hover:shadow-z2"
+        >
+          <Send className="size-4" />
+          {t.contact.sendEmail}
+        </a>
+        <div className="flex items-center gap-4">
+          <span className="text-fg-muted">{t.contact.connect}</span>
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={s.label}
+              className="inline-flex size-11 items-center justify-center rounded-full bg-ink-600 text-fg shadow-z1 transition-all hover:-translate-y-0.5 hover:bg-cyan hover:text-ink-900 hover:shadow-z2"
+            >
+              <s.icon className="size-5" />
+            </a>
+          ))}
+        </div>
+      </Reveal>
+    </Section>
   );
 }
