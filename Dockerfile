@@ -1,7 +1,7 @@
 # ----------------------------
 # 1️⃣ Etapa de Build (Vite)
 # ----------------------------
-FROM node:18-alpine AS build
+FROM node:22-alpine AS build
 
 # Define o diretório de trabalho dentro do container
 WORKDIR /app

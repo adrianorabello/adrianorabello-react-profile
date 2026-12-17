@@ -1,137 +1,120 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "./ui/button";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { LANGUAGES, useLanguage } from "../i18n/LanguageProvider";
+
+const SECTIONS = ["about", "experience", "skills", "projects", "education", "contact"] as const;
+
+function LanguageSwitcher({ className = "" }: { className?: string }) {
+  const { lang, setLang, t } = useLanguage();
+  return (
+    <div
+      role="group"
+      aria-label={t.nav.language}
+      className={`inline-flex rounded-md border border-ink-500 bg-ink-900/60 p-0.5 font-mono text-xs ${className}`}
+    >
+      {LANGUAGES.map((l) => {
+        const active = l.code === lang;
+        return (
+          <button
+            key={l.code}
+            type="button"
+            onClick={() => setLang(l.code)}
+            aria-pressed={active}
+            title={l.name}
+            lang={l.code}
+            className={`rounded px-2.5 py-1.5 transition-colors ${
+              active ? "bg-cyan text-ink-900 shadow-z1" : "text-fg-muted hover:text-fg"
+            }`}
+          >
+            {l.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Navigation() {
+  const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Education", href: "#education" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
-    }
-  };
+  const solid = isScrolled || isOpen;
 
   return (
-    <>
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-lg"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <motion.a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              whileHover={{ scale: 1.05 }}
-              className={`transition-colors duration-300 ${
-                isScrolled ? "text-[#1a1a2e]" : "text-white"
-              }`}
-            >
-              AR
-            </motion.a>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        solid ? "bg-ink-800/95 shadow-z1 backdrop-blur-md" : "bg-transparent"
+      }`}
+    >
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <a
+          href="#top"
+          onClick={() => setIsOpen(false)}
+          className="font-mono text-lg font-medium text-fg transition-colors hover:text-cyan"
+        >
+          <span className="text-cyan">&lt;</span>AR<span className="text-cyan"> /&gt;</span>
+        </a>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-8">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={index}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
-                  whileHover={{ y: -2 }}
-                  className={`transition-colors duration-300 ${
-                    isScrolled
-                      ? "text-gray-700 hover:text-teal-500"
-                      : "text-white hover:text-teal-400"
-                  }`}
-                >
-                  {link.name}
-                </motion.a>
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        <div className="hidden items-center gap-7 md:flex">
+          {SECTIONS.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="text-sm text-fg-muted transition-colors hover:text-cyan"
             >
-              {isMobileMenuOpen ? (
-                <X className={isScrolled ? "text-[#1a1a2e]" : "text-white"} />
-              ) : (
-                <Menu className={isScrolled ? "text-[#1a1a2e]" : "text-white"} />
-              )}
-            </Button>
-          </div>
+              {t.nav[id]}
+            </a>
+          ))}
+          <LanguageSwitcher />
         </div>
-      </motion.nav>
 
-      {/* Mobile Menu */}
+        <div className="flex items-center gap-3 md:hidden">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            onClick={() => setIsOpen((o) => !o)}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+            className="rounded-md p-2 text-fg hover:bg-ink-600"
+          >
+            {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </nav>
+
       <AnimatePresence>
-        {isMobileMenuOpen && (
+        {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed top-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md shadow-lg md:hidden"
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-ink-600 bg-ink-800 md:hidden"
           >
-            <div className="container mx-auto px-4 py-6 space-y-4">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={index}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: index * 0.1 }}
-                  className="block py-2 text-gray-700 hover:text-teal-500 transition-colors"
+            <div className="flex flex-col px-5 py-3">
+              {SECTIONS.map((id) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={() => setIsOpen(false)}
+                  className="py-3 text-fg-muted transition-colors hover:text-cyan"
                 >
-                  {link.name}
-                </motion.a>
+                  {t.nav[id]}
+                </a>
               ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

@@ -1,18 +1,15 @@
-import { Heart } from "lucide-react";
+import { useLanguage } from "../i18n/LanguageProvider";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
-    <footer className="bg-[#0f0f1e] py-8">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-400 flex items-center gap-2">
-            © 2025 Adriano Rabello. Made with{" "}
-            <Heart className="w-4 h-4 text-red-500 fill-red-500" /> and dedication.
-          </p>
-          <p className="text-gray-500">
-            Senior Full Stack Software Engineer
-          </p>
-        </div>
+    <footer className="border-t border-ink-600 bg-ink-950 py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 text-sm text-fg-subtle md:flex-row">
+        <p>
+          © {new Date().getFullYear()} Adriano Rabello. {t.footer.rights}
+        </p>
+        <p className="font-mono">{t.hero.role}</p>
       </div>
     </footer>
   );
